@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CastList · Модельне агентство</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="workflow.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span>Cast<i>List</i></div>
+      <div class="account"><span id="manager"></span><form method="post" action="/logout"><input type="hidden" name="_csrf"><button class="quiet">Вийти</button></form></div>
+    </header>
+    <main>
+      <nav aria-label="Розділи" id="nav"></nav>
+      <section>
+        <div id="back"></div><div class="heading">
+          <div>
+            <p id="over"></p>
+            <h1 id="title"></h1>
+          </div>
+          <button id="add" hidden>Додати запис</button>
+        </div>
+        <div id="overview"></div><div id="detail"></div><div id="filters"></div>
+        <p id="message" role="status"></p>
+        <div id="grid"></div><section id="history"></section><section id="workflow"></section>
+      </section>
+    </main>
+    <dialog>
+      <form id="editor">
+        <h2></h2>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <footer>
+          <button type="button" class="quiet" id="cancel">Скасувати</button
+          ><button>Зберегти</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>

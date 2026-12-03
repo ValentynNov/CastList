@@ -1,0 +1,33 @@
+name: model-agency-coursework
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: casting
+      POSTGRES_USER: casting
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-casting_demo}
+    volumes:
+      - casting-data:/var/lib/postgresql/data
+      - ./backend/src/main/resources/db/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/src/main/resources/db/02-demo.sql:/docker-entrypoint-initdb.d/02-demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U casting -d casting"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  app:
+    build: .
+    environment:
+      CASTLIST_HOST_PORT: ${APP_PORT:-18727}
+      CASTLIST_MANAGER: ${CASTLIST_MANAGER:-manager}
+      CASTLIST_PASSWORD: ${CASTLIST_PASSWORD:?Set CASTLIST_PASSWORD in .env}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/casting
+      SPRING_DATASOURCE_USERNAME: casting
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-casting_demo}
+    ports:
+      - "127.0.0.1:${APP_PORT:-18727}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  casting-data:
